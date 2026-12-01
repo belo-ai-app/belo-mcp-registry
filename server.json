@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.belo/belo",
+  "title": "Belo AI",
+  "description": "Analyze your data and official statistics with SQL, R, and Python, with verifiable sources and code.",
+  "version": "1.0.21",
+  "websiteUrl": "https://belo.ai/connectors",
+  "icons": [
+    {
+      "src": "https://belo.ai/brand/logo/belo-mark-background-yellow-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://belo.ai/mcp"
+    }
+  ]
+}

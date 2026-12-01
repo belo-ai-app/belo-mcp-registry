@@ -1,0 +1,30 @@
+name: Validate MCP Registry Manifest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate server.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const s = JSON.parse(fs.readFileSync("server.json", "utf8"));
+            if (s.name !== "ai.belo/belo") throw new Error("bad name");
+            if (s.description.length > 100) throw new Error("description exceeds 100 chars");
+            if (s.remotes?.[0]?.url !== "https://belo.ai/mcp") throw new Error("bad remote url");
+            console.log("MCP Registry server.json OK:", s.name, s.version);
+          '
